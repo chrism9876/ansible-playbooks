@@ -1,6 +1,6 @@
 - name: Clear Profiles
   hosts: all
-
+  become: yes
 
 
   tasks:
