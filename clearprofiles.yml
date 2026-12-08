@@ -1,5 +1,5 @@
 - name: Clear Profiles
-  hosts: pa511
+  hosts: all
 
 
 
