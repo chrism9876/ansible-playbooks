@@ -11,9 +11,7 @@
       dest: /tmp/clearprofiles.ps1
       force: true
       follow: true
-      owner: root
-      group: wheel
-      mode : u=rwx,g=rwx,o=r
+      mode : 755
     become: yes
 
 
