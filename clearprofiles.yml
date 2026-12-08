@@ -12,6 +12,6 @@
     register: script_result
 
   - name: Show script output
-     ansible.builtin.debug:
-       var: script_result.stdout_lines
+    ansible.builtin.debug:
+      var: script_result.stdout_lines
 
