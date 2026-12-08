@@ -7,7 +7,7 @@
 
   - name: Copy
     ansible.builtin.copy:
-      src: /Users/admin/playbooks/clearprofiles.ps1
+      src: ./clearprofiles.ps1
       dest: /tmp/clearprofiles.ps1
       force: true
       follow: true
