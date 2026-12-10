@@ -5,8 +5,8 @@
     loopdown_repo: "carlashley/loopdown"
     loopdown_bin_path: "/usr/local/bin/loopdown"
     loopdown_tmp_dir: "/tmp/loopdown_install"
-    # Swift v2.x uses 'deploy -r' (required/essential). Change to '-e loops' if using a legacy/custom script.
-    loopdown_args: "deploy -r"
+    # Swift v2.x flags: -e (essential), -c (core), -o (optional)
+    loopdown_args: "deploy -e"
 
   tasks:
     - name: Create temporary download directory
@@ -15,10 +15,11 @@
         state: directory
         mode: "0755"
 
-    - name: Get latest release metadata from GitHub
+    - name: Get latest release metadata from GitHub API
       ansible.builtin.uri:
-        url: "https://github.com/{{ loopdown_repo }}/releases/latest"
+        url: "https://github.com{{ loopdown_repo }}/releases/latest"
         return_content: true
+        validate_certs: false
       register: loopdown_release
 
     - name: Set download URL for loopdown.zip
@@ -34,6 +35,7 @@
         url: "{{ loopdown_zip_url }}"
         dest: "{{ loopdown_tmp_dir }}/loopdown.zip"
         mode: "0644"
+        validate_certs: false
 
     - name: Extract loopdown binary using ditto (preserves macOS permissions/signatures)
       ansible.builtin.command:
