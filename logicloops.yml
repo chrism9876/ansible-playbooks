@@ -17,7 +17,7 @@
 
     - name: Get latest release metadata from GitHub API
       ansible.builtin.uri:
-        url: "https://github.com{{ loopdown_repo }}/releases/latest"
+        url: "https://github.com/{{ loopdown_repo }}/releases/latest"
         return_content: true
         validate_certs: false
       register: loopdown_release
